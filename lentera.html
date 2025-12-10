@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carousel Responsive</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        margin:0;
+        padding:0;
+        background:#f4f4f4;
+    }
+
+    /* HERO */
+    .hero {
+        text-align:center;
+        padding:40px 20px;
+    }
+    .hero h1 {
+        font-size:40px;
+        margin:0;
+    }
+
+    /* CAROUSEL */
+    .carousel{
+        width:100%;
+        overflow:hidden;
+        display:flex;
+        justify-content:center;
+        margin-top:20px;
+        gap:20px;
+        padding:0 20px;
+    }
+
+    .track{
+        display:flex;
+        gap:20px;
+        transition:transform .3s ease;
+    }
+
+    .card{
+        background:#fff;
+        width:300px;
+        padding:15px;
+        border-radius:12px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        flex-shrink:0;
+        text-align:center;
+    }
+
+    .card img{
+        width:100%;
+        border-radius:10px;
+    }
+
+    .btn-next, .btn-prev{
+        margin-top:20px;
+        padding:10px 20px;
+        border:none;
+        background:#007bff;
+        color:white;
+        border-radius:6px;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    /* RESPONSIVE HP */
+    @media(max-width:700px){
+        .hero h1{font-size:28px}
+
+        .carousel{
+            gap:10px;
+            padding:0 6px;
+        }
+        .track{
+            gap:10px;
+        }
+        .card{
+            width:65vw;
+            max-width:220px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>Produk Terbaru</h1>
+</div>
+
+<!-- CAROUSEL -->
+<div class="carousel">
+    <button class="btn-prev">‹</button>
+
+    <div class="track" id="track">
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="">
+            <h3>Produk 1</h3>
+            <p>Deskripsi singkat produk 1.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="">
+            <h3>Produk 2</h3>
+            <p>Deskripsi singkat produk 2.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="">
+            <h3>Produk 3</h3>
+            <p>Deskripsi singkat produk 3.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="">
+            <h3>Produk 4</h3>
+            <p>Deskripsi singkat produk 4.</p>
+        </div>
+    </div>
+
+    <button class="btn-next">›</button>
+</div>
+
+<script>
+    const track = document.getElementById("track");
+    const btnNext = document.querySelector(".btn-next");
+    const btnPrev = document.querySelector(".btn-prev");
+    let currentIndex = 0;
+
+    function updateCarousel(){
+        const cards = document.querySelectorAll(".card");
+        const cardWidth = cards[0].getBoundingClientRect().width;
+
+        const gap = window.innerWidth < 700 ? 10 : 20;
+        const totalMove = currentIndex * (cardWidth + gap);
+
+        track.style.transform = `translateX(-${totalMove}px)`;
+    }
+
+    btnNext.addEventListener("click", () => {
+        const cards = document.querySelectorAll(".card");
+        if(currentIndex < cards.length - 1){
+            currentIndex++;
+            updateCarousel();
+        }
+    });
+
+    btnPrev.addEventListener("click", () => {
+        if(currentIndex > 0){
+            currentIndex--;
+            updateCarousel();
+        }
+    });
+
+    window.addEventListener("resize", updateCarousel);
+</script>
+
+</body>
+</html>
